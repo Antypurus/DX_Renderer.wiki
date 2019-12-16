@@ -1,1 +1,0 @@
-page about the dx renderer documentation

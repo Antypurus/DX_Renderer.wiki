@@ -1,0 +1,1 @@
+In this section, you will find a detailed description of the architectural components that make up the DX Renderer framework
