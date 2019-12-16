@@ -8,4 +8,4 @@
  - The Vertex System
 
 [API](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/API)
- - Core Components
+ - [Core Components](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/Core-Components-API)
