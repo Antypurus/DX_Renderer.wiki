@@ -1,0 +1,1 @@
+This page contains all information regarding the Graphics Device abstraction API.
