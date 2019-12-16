@@ -6,4 +6,4 @@
  - API 
    - Core
      - Components
-       - Graphics Device[https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/API]
+       - [Graphics Device](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/API)
