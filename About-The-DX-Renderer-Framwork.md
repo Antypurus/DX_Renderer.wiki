@@ -1,0 +1,1 @@
+DX Renderer is a real-time 3D rendering framework built on top of the Windows API and the DirectX12 API.
