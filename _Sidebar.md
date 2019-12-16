@@ -8,6 +8,6 @@
  - The Vertex System
 
 [API](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/API)
- - Core
-   - Components
-     - Graphics Device
+* Core
+ * Components
+  * Graphics Device
