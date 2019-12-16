@@ -9,5 +9,5 @@
 
 [API](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/API)
 * Core
- * Components
-  * Graphics Device
+  * Components
+    * Graphics Device
