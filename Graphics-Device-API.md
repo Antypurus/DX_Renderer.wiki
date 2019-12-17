@@ -30,6 +30,10 @@ struct DescriptorSizes
 |Name|Type|Description|
 |----|----|-----------|
 |`m_minimum_feature_level`|`D3D_FEATURE_LEVEL`|Direct3D feature level that the system will use, by this default feature level 11.0 is used|
+|`m_dxgi_factory`|`WRL::ComPtr<IDXGIFactory2>`|Direct3D feature level that the system will use, by this default feature level 11.0 is used|
+|`m_device`|`WRL::ComPtr <ID3D12Device>`|Direct3D feature level that the system will use, by this default feature level 11.0 is used|
+|`descriptorSizes`|`DescriptorSizes `|Direct3D feature level that the system will use, by this default feature level 11.0 is used|
+|`m_graphics_command_queue`|`CommandQueue*`|Direct3D feature level that the system will use, by this default feature level 11.0 is used|
 
 ## Public Methods
 
