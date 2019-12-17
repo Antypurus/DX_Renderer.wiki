@@ -5,7 +5,7 @@
 [A Guide To DX Renderer](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/A-Guide-To-DX-Renderer)
 
 [Architecture](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/Architecture)
- - The Vertex System
+ - [The Vertex System](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/Vertex-System-Architecture)
 
 [API](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/API)
  - [Core Components](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/Core-Components-API)
