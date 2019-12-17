@@ -5,7 +5,7 @@ Namespace:`DXR`
 ## Structures
 ### DescriptorSizes
 
-```c++
+```cpp
 struct DescriptorSizes
 {
 	UINT64 RTV;
@@ -86,6 +86,23 @@ Allows us to interface directly with the Direct3D device COM interface API throu
 ...
 DXR::GraphicsDevice device;
 device->GetNodeCount();
+...
+```
+
+### GetDXGIFactory
+#### Prototype
+```cpp
+IDXGIFactory2* GetDXGIFactory() const
+```
+#### Description
+#### Return Value
+ - Type:
+ - Description:
+#### Usage
+```cpp
+...
+DXR::GraphicsDevice device;
+IDXGIFactory2* factory = device.GetDXGIFactory();
 ...
 ```
 
