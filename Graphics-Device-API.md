@@ -63,7 +63,7 @@ Constructor for the Graphics Device, the GPU used in this device is selected by 
 #### Parameters
 |Parameter Name|Type|Description|
 |--------------|----|-----------|
-|DeviceIndex|`UINT8`|Controls the index of the GPU the device is created with, 0 is the default system GPU, anything else will depend on the system hardware configuration|
+|`DeviceIndex`|`UINT8`|Controls the index of the GPU the device is created with, 0 is the default system GPU, anything else will depend on the system hardware configuration|
 #### Usage
 ```cpp
 ...
