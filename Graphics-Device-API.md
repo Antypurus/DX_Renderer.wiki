@@ -37,4 +37,24 @@ struct DescriptorSizes
 
 ## Public Methods
 
+### Default Constructor
+#### Prototype
+```cpp
+GraphicsDevice()
+```
+#### Description
+Default constructor for the Graphics Device, GPU is auto-selected by the framework. Currently, GPU auto-selection relies on picking the GPU Windows has assigned as default, this is usually the GPU that handles the rendering of the desktop.
+
+### GPU Selection Non-default constructor
+#### Prototype
+```cpp
+GraphicsDevice(UINT8 DeviceIndex);
+```
+#### Description
+Constructor for the Graphics Device, the GPU used in this device is selected by its index.
+#### Parameters
+|Parameter Name|Type|Description|
+|--------------|----|-----------|
+|DeviceIndex|`UINT8`|Controls the index of the GPU the device is created with, 0 is the default system GPU, anything else will depend on the system hardware configuration|
+
 ## Private Methods
