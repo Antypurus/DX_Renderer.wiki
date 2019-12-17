@@ -45,6 +45,8 @@ GraphicsDevice()
 #### Description
 Default constructor for the Graphics Device, GPU is auto-selected by the framework. Currently, GPU auto-selection relies on picking the GPU Windows has assigned as default, this is usually the GPU that handles the rendering of the desktop.
 
+ 
+
 ### GPU Selection Non-default constructor
 #### Prototype
 ```cpp
