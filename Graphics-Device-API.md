@@ -1,5 +1,7 @@
 This page contains all information regarding the Graphics Device abstraction API.
 
+Namespace:`DXR`
+
 ## Structures
 ### DescriptorSizes
 
@@ -44,6 +46,12 @@ GraphicsDevice()
 ```
 #### Description
 Default constructor for the Graphics Device, GPU is auto-selected by the framework. Currently, GPU auto-selection relies on picking the GPU Windows has assigned as default, this is usually the GPU that handles the rendering of the desktop.
+#### Usage
+```cpp
+...
+DXR::GraphicsDevice device;
+...
+```
 
 ### GPU Selection Non-default constructor
 #### Prototype
@@ -56,6 +64,12 @@ Constructor for the Graphics Device, the GPU used in this device is selected by 
 |Parameter Name|Type|Description|
 |--------------|----|-----------|
 |DeviceIndex|`UINT8`|Controls the index of the GPU the device is created with, 0 is the default system GPU, anything else will depend on the system hardware configuration|
+#### Usage
+```cpp
+...
+DXR::GraphicsDevice device(1);
+...
+```
 
 ### operator->
 #### Prototype
@@ -67,5 +81,12 @@ Allows us to interface directly with the Direct3D device COM interface API throu
 #### Return Value
  - Type:`ID3D12Device*`
  - Description: returns the Direct3D Device COM interface associated with the device instance.
+#### Usage
+```cpp
+...
+DXR::GraphicsDevice device;
+device->GetNodeCount();
+...
+```
 
 ## Private Methods
