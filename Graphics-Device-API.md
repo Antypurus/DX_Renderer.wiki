@@ -95,9 +95,10 @@ device->GetNodeCount();
 IDXGIFactory2* GetDXGIFactory() const
 ```
 #### Description
+Getter for the DXGI factory the device has created
 #### Return Value
- - Type:
- - Description:
+ - Type:`IDXGIFactory2*`
+ - Description:DXGI Factory the device has created
 #### Usage
 ```cpp
 ...
