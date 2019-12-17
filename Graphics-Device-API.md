@@ -5,7 +5,7 @@ Namespace:`DXR`
 ## Structures
 ### DescriptorSizes
 
-```cpp
+```c++
 struct DescriptorSizes
 {
 	UINT64 RTV;
