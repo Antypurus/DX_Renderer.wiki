@@ -1,0 +1,1 @@
+This section describes the architecture behind the Vertex system in the DX Renderer framework.
