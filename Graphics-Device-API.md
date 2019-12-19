@@ -109,4 +109,23 @@ IDXGIFactory2* factory = device.GetDXGIFactory();
 ...
 ```
 
+### GetDescriptorSizes
+#### Prototype
+```cpp
+DescriptorSizes GetDescriptorSizes()const;
+```
+#### Description
+Fetches the sizes in bytes of the descriptors for the GPU in usage
+#### Return Value
+ - Type:`DescriptorSizes`
+ - Description: Struct containing the size in bytes of the various descriptors
+#### Usage
+```cpp
+...
+DXR::GraphicsDevice device;
+DXR::DescriptorSizes sizes = device.GetDescriptorSizes();
+... sizes.RTV; ...
+...
+```
+
 ## Private Methods
