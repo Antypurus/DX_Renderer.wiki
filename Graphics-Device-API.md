@@ -28,7 +28,7 @@ struct DescriptorSizes
 ## Public Member Data
 |Name|Type|Description|
 |----|----|-----------|
-|`supported_mssa_levels`|`std::vector<UINT8>`|Array containing all the MSAA sample counts that the device supports|
+|`supported_mssa_levels`|`vector<UINT8>`|Array containing all the MSAA sample counts that the device supports|
 
 ## Private Member Data
 |Name|Type|Description|
