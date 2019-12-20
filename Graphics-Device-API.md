@@ -130,4 +130,23 @@ UINT64 RTV_descriptor_size = sizes.RTV;
 ...
 ```
 
+### CheckSupportedMSAALevels
+#### Prototype
+```cpp
+void CheckSupportedMSAALevels(DXGI_FORMAT backbufferFormat);
+```
+#### Description
+Checks the GPU MSAA sample count support for a given backbuffer format. Results are acessible through the public vector containing supported MSAA sample counts.
+#### Parameters
+|Parameter Name|Type|Description|
+|--------------|----|-----------|
+|`backbufferFormat`|`DXGI_FORMAT`|Backbuffer format against whom MSAA sample count support is checked against|
+#### Usage
+```cpp
+...
+device.CheckSupportedMSAALevels(DXGI_FORMAT_R8G8B8A8_UNORM);
+std::vector<UINT8> supported_quality_levels = device.supported_mssa_levels;
+...
+```
+
 ## Private Methods
