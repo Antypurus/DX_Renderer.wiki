@@ -3,6 +3,7 @@ This page contains all information regarding the Graphics Device abstraction API
 This interface creates an abstraction layer around a Direct3D device and the data associated with it, on a fundamental level it stores and has methods for interfacing with the device. However, it also keeps data directly associated with it such as command queues and descriptors sizes, the decision to include this kind of data was made on the basis of the fact that these structures are unique to the GPU/device that created them and as such there is an underlying thigh coupling between these components.
 
 Namespace:`DXR`
+
 Header:`Core/Components/GraphicsDevice.hpp`
 
 ## Structures
