@@ -1,0 +1,1 @@
+On this page, you will find architectural information regarding the window event system.
