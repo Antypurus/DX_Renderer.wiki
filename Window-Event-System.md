@@ -14,3 +14,5 @@ window.RegisterWindowEventCallback(WM_MOVE,{void [](HWND hwnd, UINT message, WPA
 ```
 
 When the event handling loop for the window receives a messaage he calls both the default behavior and all other registered event handlers by register order.
+
+Due to limitations on the WINAPI the loop handles messages for the window must always run in the same thread as the window was created on, however is some cases this can cause blocking and even hanging, therefore the recomemded way to handle this is to create the window in the main thread and run all other rendering operations on a second thread.

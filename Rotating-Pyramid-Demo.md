@@ -1,3 +1,34 @@
+On this page you will see a complete demo on creating a rotating pyramid on screen.
+
+To achieve that we need to do the following things:
+ - Create a windows
+ - Create a thread for the DX12 code
+ - Create a window update loop
+ - Create a device
+ - Compile the Vertex and Pixel shaders
+ - Create the corresponding root signatures
+ - Create the pipeline state object
+ - Create a fence
+ - Create a command list
+ - Create the swapchain
+ - Create the Vertex and Index buffers
+ - Create a constant buffer that will contain the model view projection matrix
+ - Create the rendering loop
+   - Set the render targets into rendering mode
+   - Set the root signature
+   - Clear render targets and depth buffers
+   - Set render targets
+   - Set descriptor heaps to be used in shaders
+   - Set pipeline state object
+   - Set index and vertex buffers
+   - Set constant buffers
+   - Issue draw call
+   - Set render targets into present mode from render mode
+   - Wait for frame to be rendered
+   - Reset command list and clear command allocators 
+
+
+## Full Sample Code
 ```cpp
 #include <Windows.h>
 #include <thread>
