@@ -1,0 +1,1 @@
+On this page, you will find architectural documentation regarding the graphics pipeline and its configuration.
