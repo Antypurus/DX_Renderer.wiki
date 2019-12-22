@@ -20,7 +20,6 @@ To achieve that we need to do the following things:
    - Clear render targets and depth buffers
    - Set render targets
    - Set descriptor heaps to be used in shaders
-   - Set pipeline state object
    - Set index and vertex buffers
    - Set constant buffers
    - Issue draw call
@@ -144,60 +143,86 @@ DXR::IndexBuffer index_buffer(device, commandList,
 
 ## Create a constant buffer that will contain the model view projection matrix
 ```cpp
+DirectX::XMMATRIX projection = DirectX::XMMatrixPerspectiveFovLH(0.25f * DirectX::XM_PI, 1280.0f / 720.0f, 0.1f, 1000.0f);
+DirectX::XMMATRIX view = DirectX::XMMatrixLookAtLH({0.0f,0.0f,-10.0f,1.0f}, {0.0f,0.0f,0.0f,1.0f}, {0.0f,1.0f,0.0f,0.0f});
+DirectX::XMMATRIX model = DirectX::XMMatrixScaling(1, 1, 1);
+DirectX::XMMATRIX mvp = model * view * projection;
+DXR::ConstantBuffer<DirectX::XMMATRIX> constant_buffer(device, {mvp});
 ```
 
 ## Create the rendering loop
 
 ### Update Model View Projection Matrix 
 ```cpp
+{
+	scale_factor += scale_step;
+	model = DirectX::XMMatrixRotationAxis({0.0f,1.0f,0.0f},scale_factor);
+	mvp = model * view * projection;
+	constant_buffer.UpdateData({mvp});
+}
 ```
 
 ### Set the render targets into rendering mode
 ```cpp
+swapchain.Prepare(commandList);
 ```
 
 ### Set the root signature
 ```cpp
+commandList->SetGraphicsRootSignature(root_signature.GetRootSignature());
 ```
 
 ### Clear render targets and depth buffers
 ```cpp
+commandList->ClearRenderTargetView(swapchain.GetCurrentBackBufferDescriptor(), color, 0, nullptr);
+commandList->ClearDepthStencilView(swapchain.GetDepthStencilBufferDescriptor(), D3D12_CLEAR_FLAG_DEPTH | D3D12_CLEAR_FLAG_STENCIL, 1.0f,  0, nullptr);
 ```
 
 ### Set render targets
 ```cpp
+commandList->OMSetRenderTargets(1, &swapchain.GetCurrentBackBufferDescriptor(), FALSE, &swapchain.GetDepthStencilBufferDescriptor());
 ```
 
 ### Set descriptor heaps to be used in shaders
 ```cpp
-```
-
-### Set pipeline state object
-```cpp
+ID3D12DescriptorHeap* heaps[] = {constant_buffer.GetDescriptorHeap()->GetRAWInterface()};
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 ```
 
 ### Set index and vertex buffers
 ```cpp
+commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+commandList->IASetVertexBuffers(0, 1, &vertex_buffer.GetVertexBufferDescriptor());
+commandList->IASetIndexBuffer(&index_buffer.GetIndexBufferDescriptor());
 ```
 
 ### Set constant buffers
 ```cpp
+commandList->SetGraphicsRootDescriptorTable(0, constant_buffer.GetDescriptorHeap()->Get(0));
 ```
 
 ### Issue draw call
 ```cpp
+commandList->DrawIndexedInstanced(6*3, 1, 0, 0, 0);
 ```
 
 ### Set render targets into present mode from render mode
 ```cpp
+swapchain.PrepareBackbufferForPresentation(commandList);
+commandList->Close();
+(*device.GetGraphicsCommandQueue())->ExecuteCommandLists(1, commandLists)
+swapchain.Present(commandList);
 ```
 
 ### Wait for frame to be rendered
 ```cpp
+device.GetGraphicsCommandQueue()->Flush(fence);
 ```
 
 ### Reset command list and clear command allocators 
 ```cpp
+commandList.GetCommandAllocator()->Reset();
+commandList->Reset(commandList.GetCommandAllocator(), pso.GetPipelineStateObject());
 ```
 
 # Full Sample Code
