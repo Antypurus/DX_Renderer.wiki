@@ -10,3 +10,13 @@ Currently, DX Renderer supports:
  - user-defined root signatures
  - Customizable vertex structures
  - etc...
+
+# Requirements
+In order to be able to use this framework, there are some requirements:
+ - Windows 10 Operating System
+ - MSVC 14.2 or newer Compiler
+ - DirectX12 SDK
+ - CMake 3.14 or newer
+
+# Building
+Since we rely on the Microsoft Visual C++ compiler we merely need to run the CMake command on the root so that it creates the visual studio project, from then on we can compile it using visual studio or with msvc directly.
