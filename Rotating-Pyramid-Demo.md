@@ -28,6 +28,7 @@ To achieve that we need to do the following things:
    - Reset command list and clear command allocators 
 
 ## Create a window
+We need to create a window to display our rendered images to, for this we use the class Window, we give it the resolution of the window and the name of the window. This needs to be done inside a WinMain which is a Windows API main function.
 ```cpp
 
 int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
@@ -42,6 +43,7 @@ int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 ```
 
 ## Create a thread for the DX12 code
+The render update loop and the window update loop can sometimes cause issues when they are in the same thread due to race conditions that lead to a deadlock, to avoid this we run the dx12 render loop on a separate thread from the window update thread. The window update thread must always be ran in the same thread as the window was created in, that is why it is kept in the main thread. To create the thread we simply rely on the STL's implementation of threads, which is easy enough and powerful enough for our needs in this case.
 ```cpp
 void MainDirectXThread(DXR::Window& window){...}
 
@@ -56,6 +58,7 @@ int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 ```
 
 ## Create a window update loop
+To keep the window needs to keep being updated so that it can process all events it needs to, we do this with the `UpdateWindow` method. When we close the window the variable `ShouldContinue` will be set to false causing us to exit from the loop and end the program.
 ```cpp
 int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 							LPSTR lpCmdLine, int nCmdShow)
@@ -73,17 +76,20 @@ int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 ```
 
 ## Create a device
+We create a device which represents a GPU.
 ```cpp
 DXR::GraphicsDevice device(1);
 ```
 
 ## Compile the Vertex and Pixel shaders
+We need to create shaders that will handle where our vertices will be positioned as well as their color
 ```cpp
 DXR::VertexShader vs = DXR::VertexShader::CompileShaderFromFile(L"/Resources/Shaders/VertexShader.hlsl", "VSMain");
 DXR::PixelShader ps = DXR::PixelShader::CompileShaderFromFile(L"/Resources/Shaders/VertexShader.hlsl", "PSMain");
 ```
 
 ## Create the corresponding root signatures
+We need to create a root signature for the shaders we specified, the root signature specifies the types of data the shader expect to receive from the CPU. Here we add a descriptor table with a constant buffer as that is what our shaders require.
 ```cpp
 DXR::RootSignature root_signature;
 DXR::DescriptorTableRootParameter desc_table;
@@ -93,6 +99,7 @@ root_signature.CreateRootSignature(device);
 ```
 
 ## Create the pipeline state object
+The pipeline state object control's the configuration of the graphics pipeline, to create it we need to supply the shaders we will use, the root signature, the vertex buffer data layout, the backbuffer layout and the depth stencil buffer layout. There are other ways to configure the pipeline however they are currently not available without modifying the pipeline state object code directly.
 ```cpp
 DXR::PipelineStateObject pso = {
 	device,
@@ -105,11 +112,13 @@ DXR::PipelineStateObject pso = {
 ```
 
 ## Create a fence
+We create the fence that we will need for frame synchronization
 ```cpp
 DXR::Fence fence = device.CreateFence(0);
 ```
 
 ## Create a command list
+We create the command list that we will use to issue commands and then reset it, in the proccess setting the pipeline state object we will use.
 ```cpp
 DXR::GraphicsCommandList commandList = device.CreateGraphicsCommandList();
 commandList.GetCommandAllocator()->Reset();
@@ -117,11 +126,13 @@ commandList->Reset(commandList.GetCommandAllocator(), pso.GetPipelineStateObject
 ```
 
 ## Create the swapchain
+We create the swapchain that will handle the buffers we draw to.
 ```cpp
 DXR::Swapchain swapchain = device.CreateSwapchain(window, 60, commandList);
 ```
 
 ## Create the Vertex and Index buffers
+We create a vertex buffer with the positions and colors of the vertices we need for a pyramid. We also create an index buffer so that the vertices will be used to draw the various faces of the pyramid, vertices are being defined in clockwise order, however this can be changed in the Renderer configuration portion of the pipeline state object.
 ```cpp
 DXR::VertexBuffer<DXR::Vertex> vertex_buffer(device, commandList,
 											 {
@@ -142,6 +153,7 @@ DXR::IndexBuffer index_buffer(device, commandList,
 ```
 
 ## Create a constant buffer that will contain the model view projection matrix
+We create a constant buffer that we will contain the model view projection matrix that we use to transfer the vertices coordinates to a homogeneous coordinate space.
 ```cpp
 DirectX::XMMATRIX projection = DirectX::XMMatrixPerspectiveFovLH(0.25f * DirectX::XM_PI, 1280.0f / 720.0f, 0.1f, 1000.0f);
 DirectX::XMMATRIX view = DirectX::XMMatrixLookAtLH({0.0f,0.0f,-10.0f,1.0f}, {0.0f,0.0f,0.0f,1.0f}, {0.0f,1.0f,0.0f,0.0f});
@@ -153,6 +165,7 @@ DXR::ConstantBuffer<DirectX::XMMATRIX> constant_buffer(device, {mvp});
 ## Create the rendering loop
 
 ### Update Model View Projection Matrix 
+Each frame we update the model view projection matrix, here we rotate te pyramid a bit every frame
 ```cpp
 {
 	scale_factor += scale_step;
@@ -163,33 +176,39 @@ DXR::ConstantBuffer<DirectX::XMMATRIX> constant_buffer(device, {mvp});
 ```
 
 ### Set the render targets into rendering mode
+The `prepare` method transitions the render targets from present mode to render target mode
 ```cpp
 swapchain.Prepare(commandList);
 ```
 
 ### Set the root signature
+We set the root signature we need for the draw call we will execute
 ```cpp
 commandList->SetGraphicsRootSignature(root_signature.GetRootSignature());
 ```
 
 ### Clear render targets and depth buffers
+We clear the various buffers so that data from the previous frame will not interfere in the current frame
 ```cpp
 commandList->ClearRenderTargetView(swapchain.GetCurrentBackBufferDescriptor(), color, 0, nullptr);
 commandList->ClearDepthStencilView(swapchain.GetDepthStencilBufferDescriptor(), D3D12_CLEAR_FLAG_DEPTH | D3D12_CLEAR_FLAG_STENCIL, 1.0f,  0, nullptr);
 ```
 
 ### Set render targets
+We set the buffer we will be rendering into
 ```cpp
 commandList->OMSetRenderTargets(1, &swapchain.GetCurrentBackBufferDescriptor(), FALSE, &swapchain.GetDepthStencilBufferDescriptor());
 ```
 
 ### Set descriptor heaps to be used in shaders
+We set descriptor heaps that we will need to access during the rendering proccess
 ```cpp
 ID3D12DescriptorHeap* heaps[] = {constant_buffer.GetDescriptorHeap()->GetRAWInterface()};
 commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 ```
 
 ### Set index and vertex buffers
+We need to bind the vertex and index buffer to the pipeline as well as tell the pipeline how we want our fragments to be displayed, here we are using triangles but we could also use square or lines, among many other options.
 ```cpp
 commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 commandList->IASetVertexBuffers(0, 1, &vertex_buffer.GetVertexBufferDescriptor());
@@ -197,16 +216,19 @@ commandList->IASetIndexBuffer(&index_buffer.GetIndexBufferDescriptor());
 ```
 
 ### Set constant buffers
+We bind the constant buffer descriptor to the pipeline for usage
 ```cpp
 commandList->SetGraphicsRootDescriptorTable(0, constant_buffer.GetDescriptorHeap()->Get(0));
 ```
 
 ### Issue draw call
+We issue a draw call
 ```cpp
 commandList->DrawIndexedInstanced(6*3, 1, 0, 0, 0);
 ```
 
 ### Set render targets into present mode from render mode
+We transition the render targets from render target mode to present mode, then we close the command list and order the command queue to execute it.
 ```cpp
 swapchain.PrepareBackbufferForPresentation(commandList);
 commandList->Close();
@@ -215,11 +237,13 @@ swapchain.Present(commandList);
 ```
 
 ### Wait for frame to be rendered
+We wait for the frame to finish rendering so that we can safely reset the command list and its command allocator
 ```cpp
 device.GetGraphicsCommandQueue()->Flush(fence);
 ```
 
 ### Reset command list and clear command allocators 
+We reset the comamnd list and its command allocator so that we do not need to create a new command list for every frame
 ```cpp
 commandList.GetCommandAllocator()->Reset();
 commandList->Reset(commandList.GetCommandAllocator(), pso.GetPipelineStateObject());
