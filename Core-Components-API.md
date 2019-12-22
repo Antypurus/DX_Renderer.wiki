@@ -4,3 +4,4 @@ Core components are very low-level abstraction layers around the Direct3D 12 API
 
 The available abstractions are:
  - [Graphics Device](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/Graphics-Device-API) - An abstraction around the Direct3D device system, essentially they represent the physical GPU the system will use.
+ - [Fence](https://github.com/TiagoJoseMagalhaes/DX_Renderer/wiki/Fence) - An abstraction around the Direct3D 12 Fence system, fences are mainly used for synchronization purposes.
