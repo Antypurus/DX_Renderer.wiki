@@ -1,0 +1,1 @@
+On this page, you will find all architectural information regarding the Root Signature system used to define data requirements in shaders.
