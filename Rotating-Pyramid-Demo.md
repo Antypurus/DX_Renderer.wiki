@@ -1,7 +1,7 @@
 On this page you will see a complete demo on creating a rotating pyramid on screen.
 
 To achieve that we need to do the following things:
- - Create a windows
+ - Create a window
  - Create a thread for the DX12 code
  - Create a window update loop
  - Create a device
@@ -14,6 +14,7 @@ To achieve that we need to do the following things:
  - Create the Vertex and Index buffers
  - Create a constant buffer that will contain the model view projection matrix
  - Create the rendering loop
+   - Update Model View Projection Matrix 
    - Set the render targets into rendering mode
    - Set the root signature
    - Clear render targets and depth buffers
@@ -27,8 +28,179 @@ To achieve that we need to do the following things:
    - Wait for frame to be rendered
    - Reset command list and clear command allocators 
 
+## Create a window
+```cpp
 
-## Full Sample Code
+int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
+							LPSTR lpCmdLine, int nCmdShow)
+{
+	DXR::Window window{hInstance,nCmdShow,{1280,720},"DX Renderer"};
+
+	...
+
+	return 0;
+}
+```
+
+## Create a thread for the DX12 code
+```cpp
+void MainDirectXThread(DXR::Window& window){...}
+
+int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
+							LPSTR lpCmdLine, int nCmdShow)
+{
+	...
+	std::thread main_dx12_thread(MainDirectXThread, std::ref(window));
+	...
+	return 0;
+}
+```
+
+## Create a window update loop
+```cpp
+int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
+							LPSTR lpCmdLine, int nCmdShow)
+{
+	...
+
+	while(window.ShouldContinue)
+	{
+		window.UpdateWindow();
+	}
+
+	...
+	return 0;
+}
+```
+
+## Create a device
+```cpp
+DXR::GraphicsDevice device(1);
+```
+
+## Compile the Vertex and Pixel shaders
+```cpp
+DXR::VertexShader vs = DXR::VertexShader::CompileShaderFromFile(L"/Resources/Shaders/VertexShader.hlsl", "VSMain");
+DXR::PixelShader ps = DXR::PixelShader::CompileShaderFromFile(L"/Resources/Shaders/VertexShader.hlsl", "PSMain");
+```
+
+## Create the corresponding root signatures
+```cpp
+DXR::RootSignature root_signature;
+DXR::DescriptorTableRootParameter desc_table;
+desc_table.AddCBVEntry(1);
+root_signature.AddDescriptorTableRootParameter(desc_table);
+root_signature.CreateRootSignature(device);
+```
+
+## Create the pipeline state object
+```cpp
+DXR::PipelineStateObject pso = {
+	device,
+	vs.GetShaderBytecode(),
+	ps.GetShaderBytecode(),
+	root_signature,
+	DXR::Vertex::GetInputLayout(),
+	DXR::Swapchain::m_backbuffer_format,
+	DXR::DepthStencilBuffer::DepthStencilBufferFormat};
+```
+
+## Create a fence
+```cpp
+DXR::Fence fence = device.CreateFence(0);
+```
+
+## Create a command list
+```cpp
+DXR::GraphicsCommandList commandList = device.CreateGraphicsCommandList();
+commandList.GetCommandAllocator()->Reset();
+commandList->Reset(commandList.GetCommandAllocator(), pso.GetPipelineStateObject());
+```
+
+## Create the swapchain
+```cpp
+DXR::Swapchain swapchain = device.CreateSwapchain(window, 60, commandList);
+```
+
+## Create the Vertex and Index buffers
+```cpp
+DXR::VertexBuffer<DXR::Vertex> vertex_buffer(device, commandList,
+											 {
+												 {{-1.0f, -1.0f,  1.0f},{1.0f,1.0f,1.0f,1.0f}},
+												{{1.0f, -1.0f,  -1.0f},{0.0f,1.0f,0.0f,1.0f}},
+												{{1.0f, -1.0f,  1.0f},{1.0f,0.0f,0.0f,1.0f}},
+												{{-1.0f, -1.0f,  -1.0f},{0.0f,0.0f,1.0f,1.0f}},
+												{{0.0f, 1.0f,  0.0f},{0.0f,0.0f,0.0f,1.0f}},
+											 });
+DXR::IndexBuffer index_buffer(device, commandList, 
+								{   0,2,1,
+									0,1,3,
+									0,2,4,
+									2,1,4,
+									1,3,4,
+									3,0,4
+							  });
+```
+
+## Create a constant buffer that will contain the model view projection matrix
+```cpp
+```
+
+## Create the rendering loop
+
+### Update Model View Projection Matrix 
+```cpp
+```
+
+### Set the render targets into rendering mode
+```cpp
+```
+
+### Set the root signature
+```cpp
+```
+
+### Clear render targets and depth buffers
+```cpp
+```
+
+### Set render targets
+```cpp
+```
+
+### Set descriptor heaps to be used in shaders
+```cpp
+```
+
+### Set pipeline state object
+```cpp
+```
+
+### Set index and vertex buffers
+```cpp
+```
+
+### Set constant buffers
+```cpp
+```
+
+### Issue draw call
+```cpp
+```
+
+### Set render targets into present mode from render mode
+```cpp
+```
+
+### Wait for frame to be rendered
+```cpp
+```
+
+### Reset command list and clear command allocators 
+```cpp
+```
+
+# Full Sample Code
 ```cpp
 #include <Windows.h>
 #include <thread>
@@ -50,8 +222,8 @@ void MainDirectXThread(DXR::Window& window)
 	SUCCESS_LOG(L"Main DirectX12 Thread Started");
 	DXR::GraphicsDevice device(1);
 
-	DXR::VertexShader vs = DXR::VertexShader::CompileShaderFromFile(L"C:/Users/craky/Desktop/DX_Renderer/DX_Renderer/Resources/Shaders/VertexShader.hlsl", "VSMain");
-	DXR::PixelShader ps = DXR::PixelShader::CompileShaderFromFile(L"C:/Users/craky/Desktop/DX_Renderer/DX_Renderer/Resources/Shaders/VertexShader.hlsl", "PSMain");
+	DXR::VertexShader vs = DXR::VertexShader::CompileShaderFromFile(L"/Resources/Shaders/VertexShader.hlsl", "VSMain");
+	DXR::PixelShader ps = DXR::PixelShader::CompileShaderFromFile(L"/Resources/Shaders/VertexShader.hlsl", "PSMain");
 
 	DXR::RootSignature root_signature;
 	DXR::DescriptorTableRootParameter desc_table;
@@ -165,5 +337,48 @@ int WINAPI CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
 	main_dx12_thread.join();
 	return 0;
+}
+```
+# Shader Code
+```hlsl
+cbuffer MVPBuffer : register(b0)
+{
+	float4x4 MVP;
+};
+
+struct VS_OUTPUT
+{
+	float4 position:SV_POSITION;
+	float4 col:COLOR;
+};
+
+struct VS_INPUT
+{
+	float3 pos:POSITION;
+	float4 col:COLOR;
+};
+
+VS_OUTPUT VSMain(VS_INPUT input)
+{
+	VS_OUTPUT output;
+
+	output.position = mul(MVP,float4(input.pos, 1.0f));
+	output.col = input.col;
+
+	return output;
+}
+
+struct PS_OUTPUT
+{
+	float4 color:SV_TARGET;
+};
+
+PS_OUTPUT PSMain(VS_OUTPUT input)
+{
+	PS_OUTPUT output;
+
+	output.color = input.col;
+
+	return output;
 }
 ```
