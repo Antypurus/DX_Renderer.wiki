@@ -1,4 +1,6 @@
-Welcome to the DX_Renderer wiki! On this page, you will find documentation regarding the DX Renderer framework.
+Welcome to the DX_Renderer wiki! On this page, you will find documentation regarding the DX Renderer.
+
+This is merely a learning project and should not be taken as something that can be used for serious projects.
 
 These documents aim to serve both those wanting to use the framework and those aiming to extend it.
 
